@@ -13,6 +13,7 @@ function App() {
     ["-", "-", "-"],
     ["-", "-", "-"]
   ])
+  const[moves, setMoves] = useState(0)
 
   function appClick(rowNumber, columnNumber){
     console.log("CLICK en " + rowNumber + columnNumber)
@@ -21,6 +22,7 @@ function App() {
     valuesCopy[rowNumber][columnNumber] = newMovement
     setTurn(turn ===PLAYERX ? PLAYER0:PLAYERX)
     setValues(valuesCopy)
+    setMoves(moves=>moves+1)
   }
 
   return (
@@ -28,6 +30,7 @@ function App() {
       <h2>TicTacToe</h2>
       <Header turn={turn}/>
       <Board values={values} appClick={appClick}/>
+      <h3>Número de movimientos: {moves}</h3>
     </div>
 
 
