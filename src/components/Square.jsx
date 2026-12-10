@@ -12,5 +12,5 @@ function squareClick(){
    
 }
 
-    return <button style={squareStyle} onClick={squareClick}>{props.value}</button>
+    return <button style={squareStyle} onClick={squareClick} className={props.value ==="-" ? "clickable":"no_clickable"}>{props.value}</button>
 }
